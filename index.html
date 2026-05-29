@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynteq Technologies — Company Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #090d16;
+            --paper: #f8fafc;
+            --cream: #f1f5f9;
+            --gold: #037cef;
+            --gold-light: #38bdf8;
+            --rust: #0284c7;
+            --slate: #1e293b;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --white: #ffffff;
+            --section-gap: 120px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ── NOISE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.2;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            height: 46px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 100%;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a.active::after,
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-cta {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--gold);
+            padding: 10px 22px;
+            text-decoration: none;
+            transition: background 0.2s;
+            border-radius: 4px;
+        }
+
+        .nav-cta:hover {
+            background: var(--rust);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-left {
+            padding: 100px 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(52px, 6vw, 88px);
+            font-weight: 300;
+            line-height: 1.0;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 32px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 420px;
+            margin-bottom: 52px;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--gold);
+            padding: 16px 36px;
+            text-decoration: none;
+            transition: all 0.25s;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(3, 124, 239, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--rust);
+            border-color: var(--rust);
+            box-shadow: 0 6px 18px rgba(3, 124, 239, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: transparent;
+            padding: 16px 36px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.25s;
+            border-radius: 4px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--ink);
+            background: rgba(15, 23, 42, 0.03);
+        }
+
+        .hero-right {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--paper) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px;
+            border-left: 1px solid var(--border);
+        }
+
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(3, 124, 239, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            animation: breath 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes breath {
+            0% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.15) translate(-20px, 20px);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.8;
+            }
+        }
+
+        .hero-grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(3, 124, 239, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(3, 124, 239, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .hero-stats {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            padding: 32px 28px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            border-color: rgba(3, 124, 239, 0.2);
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--slate);
+            position: relative;
+            z-index: 2;
+            line-height: 1.5;
+        }
+
+        .hero-tagline strong {
+            color: var(--gold);
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        /* ── SECTION BASE ── */
+        section {
+            padding: var(--section-gap) 60px;
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4vw, 60px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        /* ── ABOUT ── */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.85;
+            color: var(--slate);
+            font-weight: 300;
+        }
+
+        .about-text p+p {
+            margin-top: 20px;
+        }
+
+        .about-right {
+            padding-top: 60px;
+        }
+
+        .about-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+        }
+
+        .pillar {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: background 0.2s;
+            background: var(--white);
+        }
+
+        .pillar:last-child {
+            border-bottom: none;
+        }
+
+        .pillar:hover {
+            background: var(--cream);
+        }
+
+        .pillar-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pillar-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke-width: 1.75;
+        }
+
+        .pillar-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--ink);
+        }
+
+        .pillar-content p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ── SERVICES ── */
+        .services {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .services .section-title {
+            color: var(--ink);
+        }
+
+        .services-intro {
+            font-size: 16px;
+            color: var(--slate);
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 64px;
+            font-weight: 300;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            background: transparent;
+        }
+
+        .service-card {
+            padding: 44px 36px;
+            background: var(--white);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            border-color: rgba(3, 124, 239, 0.15);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            margin-bottom: 20px;
+        }
+
+        .service-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        .service-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke-width: 1.75;
+        }
+
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: var(--slate);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .service-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 2px;
+            background: var(--paper);
+        }
+
+        /* ── FM SPECIAL ── */
+        .fm-section {
+            background: var(--cream);
+        }
+
+        .fm-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            background: transparent;
+            margin-top: 64px;
+        }
+
+        .fm-card {
+            background: var(--white);
+            padding: 32px 28px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .fm-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+            border-color: rgba(3, 124, 239, 0.15);
+        }
+
+        .fm-card-icon {
+            width: 28px;
+            height: 28px;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .fm-card-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke-width: 1.75;
+        }
+
+        .fm-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+
+        .fm-card p {
+            font-size: 12px;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* ── CASE STUDIES ── */
+        .case-studies {
+            background: var(--white);
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: transparent;
+            margin-top: 64px;
+        }
+
+        .case-card {
+            background: var(--white);
+            padding: 52px 48px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            border-color: rgba(3, 124, 239, 0.15);
+        }
+
+        .case-card.featured {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+            border: 1px solid rgba(3, 124, 239, 0.2);
+            box-shadow: 0 10px 30px rgba(3, 124, 239, 0.05);
+        }
+
+        .case-card.featured:hover {
+            box-shadow: 0 15px 40px rgba(3, 124, 239, 0.15);
+            border-color: var(--gold);
+        }
+
+        .case-industry {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .case-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--ink);
+        }
+
+        .case-card.featured h3 {
+            color: var(--ink);
+        }
+
+        .case-challenge-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+            margin-top: 20px;
+        }
+
+        .case-card.featured .case-challenge-label {
+            color: var(--gold);
+        }
+
+        .case-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--slate);
+        }
+
+        .case-card.featured p {
+            color: var(--slate);
+        }
+
+        .case-outcome {
+            margin-top: 28px;
+            padding: 20px 24px;
+            background: var(--cream);
+            border-left: 3px solid var(--gold);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .case-card.featured .case-outcome {
+            background: rgba(3, 124, 239, 0.05);
+        }
+
+        .case-outcome p {
+            font-size: 13px;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .case-card.featured .case-outcome p {
+            color: var(--ink);
+        }
+
+        .case-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .tech-badge {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            background: var(--paper);
+            border-radius: 2px;
+        }
+
+        .case-card.featured .tech-badge {
+            color: var(--muted);
+            border-color: var(--border);
+            background: var(--white);
+        }
+
+        /* ── INDUSTRIES ── */
+        .industries {
+            background: var(--paper);
+        }
+
+        .industries-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            background: transparent;
+            margin-top: 64px;
+        }
+
+        .industry-item {
+            background: var(--white);
+            padding: 36px 28px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: default;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+        }
+
+        .industry-item:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(3, 124, 239, 0.2);
+            border-color: var(--gold);
+        }
+
+        .industry-item:hover .ind-name {
+            color: var(--white);
+        }
+
+        .industry-item:hover .ind-desc {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .industry-item:hover .ind-icon {
+            color: var(--white);
+        }
+
+        .ind-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--gold);
+            margin-bottom: 16px;
+            transition: color 0.25s ease;
+        }
+
+        .ind-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke-width: 1.75;
+        }
+
+        .ind-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 8px;
+            transition: color 0.25s;
+        }
+
+        .ind-desc {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+            transition: color 0.25s;
+        }
+
+        /* ── TECH STACK ── */
+        .tech-stack {
+            background: var(--white);
+        }
+
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 64px;
+        }
+
+        .stack-group {
+            border: 1px solid var(--border);
+            background: var(--white);
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+        }
+
+        .stack-group-header {
+            padding: 20px 24px;
+            background: var(--cream);
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink);
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        .stack-items {
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stack-item {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: var(--slate);
+            background: var(--paper);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            letter-spacing: 0.05em;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 4px;
+        }
+
+        .stack-item:hover {
+            background: var(--gold);
+            color: var(--white);
+            border-color: var(--gold);
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 6px 12px rgba(3, 124, 239, 0.15);
+        }
+
+        /* ── WHY US ── */
+        .why-us {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .why-us .section-title {
+            color: var(--ink);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            background: transparent;
+            margin-top: 64px;
+        }
+
+        .why-card {
+            padding: 40px 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+            border-color: rgba(3, 124, 239, 0.15);
+        }
+
+        .why-card-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 300;
+            color: rgba(3, 124, 239, 0.12);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .why-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            font-size: 13px;
+            color: var(--slate);
+            line-height: 1.65;
+        }
+
+        /* ── FOUNDER ── */
+        .founder {
+            background: var(--white);
+        }
+
+        .founder-inner {
+            max-width: 880px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .founder-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 2.5vw, 30px);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.65;
+            color: var(--ink);
+            margin-bottom: 48px;
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .founder-quote::before {
+            content: '\201C';
+            font-size: 120px;
+            color: var(--gold);
+            opacity: 0.15;
+            position: absolute;
+            top: -30px;
+            left: -10px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+        }
+
+        .founder-attribution {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .founder-img-wrapper {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 8px 24px rgba(3, 124, 239, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .founder-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .founder-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .founder-role {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        .founder-divider {
+            width: 48px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 40px;
+        }
+
+        /* ── CONTACT ── */
+        .contact {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .contact .section-title {
+            color: var(--ink);
+        }
+
+        .contact .section-label {
+            color: var(--gold);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 64px;
+            align-items: start;
+        }
+
+        .contact-info p {
+            font-size: 15px;
+            color: var(--slate);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:last-child {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+            border-color: rgba(3, 124, 239, 0.15);
+            background: var(--white);
+        }
+
+        .contact-item-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(3, 124, 239, 0.1);
+            color: var(--gold);
+            flex-shrink: 0;
+            border-radius: 4px;
+        }
+
+        .contact-item-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2;
+        }
+
+        .contact-item-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .contact-item-value {
+            font-size: 14px;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .contact-services {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 40px;
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+        }
+
+        .contact-services h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 300;
+            color: var(--ink);
+            margin-bottom: 28px;
+        }
+
+        .consult-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .consult-list li {
+            font-size: 13px;
+            color: var(--slate);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .consult-list li::before {
+            content: '→';
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .consult-list li:last-child {
+            border-bottom: none;
+        }
+
+        .contact-cta {
+            margin-top: 32px;
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--gold);
+            padding: 16px 36px;
+            text-decoration: none;
+            transition: all 0.25s;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(3, 124, 239, 0.2);
+        }
+
+        .contact-cta:hover {
+            background: var(--rust);
+            box-shadow: 0 6px 18px rgba(3, 124, 239, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--white);
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            height: 38px;
+            text-decoration: none;
+        }
+
+        .footer-logo img {
+            height: 100%;
+            width: auto;
+            display: block;
+        }
+
+        .footer-copy {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-left>* {
+            animation: fadeUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-left>*:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .hero-left>*:nth-child(2) {
+            animation-delay: 0.25s;
+        }
+
+        .hero-left>*:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .hero-left>*:nth-child(4) {
+            animation-delay: 0.55s;
+        }
+
+        .hero-right {
+            animation: fadeUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials {
+            background: var(--paper);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 64px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 44px 36px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+            border-color: rgba(3, 124, 239, 0.15);
+        }
+
+        .testimonial-quote {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--slate);
+            margin-bottom: 28px;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-quote::before {
+            content: '\201C';
+            font-size: 80px;
+            color: var(--gold);
+            opacity: 0.08;
+            position: absolute;
+            top: -30px;
+            left: -15px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+            z-index: -1;
+        }
+
+        .testimonial-client {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: auto;
+        }
+
+        .client-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(3, 124, 239, 0.06);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid rgba(3, 124, 239, 0.12);
+        }
+
+        .client-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .client-info p {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 18px 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 80px 30px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-left {
+                padding: 80px 30px 60px;
+            }
+
+            .hero-right {
+                min-height: 400px;
+                padding: 40px 30px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .fm-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .case-card.featured {
+                grid-column: span 1;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .industries-list {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stack-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fm-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .industries-list {
+                grid-template-columns: 1fr;
+            }
+
+            .stack-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">
+            <img src="images/logo.svg" alt="Zynteq Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#industries">Industries</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Get In Touch</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero" style="padding:0;">
+        <div class="hero-left">
+            <div class="hero-eyebrow">Engineering Intelligent Business Systems</div>
+            <h1 class="hero-title">
+                We build<br>
+                <em>software that</em><br>
+                drives results
+            </h1>
+            <p class="hero-sub">
+                Zynteq Technologies creates custom operational platforms, AI-powered solutions, and scalable enterprise
+                software for modern businesses — replacing fragmented workflows with intelligent, unified systems.
+            </p>
+            <div class="hero-actions">
+                <a href="#portfolio" class="btn-primary">View Portfolio</a>
+                <a href="#contact" class="btn-secondary">Start a Project</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-grid-pattern"></div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num">50+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">5+</div>
+                    <div class="stat-label">Client Industries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">24/7</div>
+                    <div class="stat-label">Support & Delivery</div>
+                </div>
+            </div>
+            <p class="hero-tagline">
+                <strong>AI-Powered Operational Software</strong><br>
+                Custom Software · Workflow Automation · Operational Dashboards
+            </p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="section-label">Who We Are</div>
+        <div class="about-grid">
+            <div>
+                <h2 class="section-title">Building <em>systems</em> that improve how businesses operate</h2>
+                <div class="about-text">
+                    <p>Zynteq Technologies is a software engineering company focused on building intelligent operational
+                        systems, workflow automation platforms, AI-powered solutions, and scalable enterprise
+                        applications for modern businesses.</p>
+                    <p>We combine technical expertise with deep business understanding to help companies transition away
+                        from fragmented spreadsheets, manual reporting, disconnected communication channels, and
+                        inefficient operational processes.</p>
+                    <p>Our mission is simple: help organizations digitize operations, streamline workflows, centralize
+                        business processes, and improve visibility across departments — through custom-built software
+                        tailored to real operational challenges.</p>
+                    <p>Based in India, we serve a global clientele spanning the UAE, East Africa, South Asia, and
+                        beyond, delivering production-grade systems that create measurable operational value.</p>
+                </div>
+            </div>
+            <div class="about-right">
+                <div class="about-pillars">
+                    <div class="pillar">
+                        <div class="pillar-icon"><i data-lucide="target"></i></div>
+                        <div class="pillar-content">
+                            <h4>Business-First Philosophy</h4>
+                            <p>Software should improve decision-making, reduce friction, increase accountability, and
+                                create measurable efficiency.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-icon"><i data-lucide="settings"></i></div>
+                        <div class="pillar-content">
+                            <h4>Custom-Built Every Time</h4>
+                            <p>Every system is designed around your specific workflows, processes, and operational goals
+                                — never off-the-shelf.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-icon"><i data-lucide="trending-up"></i></div>
+                        <div class="pillar-content">
+                            <h4>Scalable Architecture</h4>
+                            <p>Built for long-term growth with enterprise-grade, cloud-native infrastructure ready to
+                                scale with your business.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-icon"><i data-lucide="cpu"></i></div>
+                        <div class="pillar-content">
+                            <h4>AI-Ready Systems</h4>
+                            <p>Preparing businesses for intelligent automation — with LLM integrations, analytics, and
+                                smart workflow systems built-in.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-icon"><i data-lucide="handshake"></i></div>
+                        <div class="pillar-content">
+                            <h4>Long-Term Partnership</h4>
+                            <p>We build sustainable technology partnerships — not just one-time projects. Your growth is
+                                our commitment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="section-label">What We Build</div>
+        <h2 class="section-title">Five categories of <em>technology services</em></h2>
+        <p class="services-intro">From operational dashboards to AI-powered automation — every solution is purpose-built
+            for your industry and workflow.</p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-num">01</div>
+                <div class="service-icon"><i data-lucide="layout-dashboard"></i></div>
+                <h3>Operational Management Systems</h3>
+                <p>Platforms to manage day-to-day activities efficiently through centralized, real-time operational
+                    systems.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Operations Dashboards</span>
+                    <span class="service-tag">SLA & KPI Tracking</span>
+                    <span class="service-tag">Maintenance Management</span>
+                    <span class="service-tag">Work Order Management</span>
+                    <span class="service-tag">Asset Tracking</span>
+                    <span class="service-tag">Vendor Management</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">02</div>
+                <div class="service-icon"><i data-lucide="git-branch"></i></div>
+                <h3>CRM & Workflow Automation</h3>
+                <p>Custom systems designed to improve operational flow, customer management, approvals, and automated
+                    reporting.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Approval Systems</span>
+                    <span class="service-tag">Business Workflow</span>
+                    <span class="service-tag">Task & Ticket Management</span>
+                    <span class="service-tag">Pipeline Management</span>
+                    <span class="service-tag">Automated Alerts</span>
+                    <span class="service-tag">Analytics Systems</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">03</div>
+                <div class="service-icon"><i data-lucide="bot"></i></div>
+                <h3>AI-Powered Solutions</h3>
+                <p>Integrating AI capabilities into operational systems to improve productivity and enable smarter
+                    decision-making.</p>
+                <div class="service-tags">
+                    <span class="service-tag">AI Copilots</span>
+                    <span class="service-tag">Report Generation</span>
+                    <span class="service-tag">Document Processing</span>
+                    <span class="service-tag">Chatbot Assistants</span>
+                    <span class="service-tag">Smart Workflows</span>
+                    <span class="service-tag">Data Extraction</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">04</div>
+                <div class="service-icon"><i data-lucide="monitor"></i></div>
+                <h3>Enterprise Web Platforms</h3>
+                <p>Scalable enterprise-grade platforms for internal operations, customer engagement, and end-to-end
+                    business management.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Admin Dashboards</span>
+                    <span class="service-tag">Client Portals</span>
+                    <span class="service-tag">Vendor Systems</span>
+                    <span class="service-tag">Multi-Role Platforms</span>
+                    <span class="service-tag">Cloud Applications</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-num">05</div>
+                <div class="service-icon"><i data-lucide="smartphone"></i></div>
+                <h3>Mobile & Field Applications</h3>
+                <p>Mobile-first solutions designed for field teams, operational staff, and real-time service
+                    coordination.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Technician Apps</span>
+                    <span class="service-tag">Attendance Systems</span>
+                    <span class="service-tag">Field Reporting</span>
+                    <span class="service-tag">Task Management</span>
+                    <span class="service-tag">Inspection Systems</span>
+                </div>
+            </div>
+
+            <div class="service-card" style="background: var(--cream);">
+                <div class="service-num">★</div>
+                <div class="service-icon"><i data-lucide="globe"></i></div>
+                <h3>Website & Digital Presence</h3>
+                <p>Professional websites, landing pages, and digital presence solutions that represent your brand with
+                    precision and impact.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Corporate Websites</span>
+                    <span class="service-tag">Landing Pages</span>
+                    <span class="service-tag">SEO-Ready</span>
+                    <span class="service-tag">CMS Integration</span>
+                    <span class="service-tag">No-Code Solutions</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FM SPECIAL -->
+    <section class="fm-section" id="fm">
+        <div class="section-label">Special Focus Area</div>
+        <h2 class="section-title">Built for <em>Facilities Management</em> & Operations</h2>
+        <p style="font-size:16px; color:var(--muted); max-width:580px; line-height:1.7; font-weight:300;">
+            Zynteq specializes in helping FM and operational businesses move toward intelligent, data-driven operations
+            with improved accountability and measurable performance.
+        </p>
+
+        <div class="fm-grid">
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="bar-chart-3"></i></div>
+                <h4>FM Operational Dashboards</h4>
+                <p>Live monitoring, KPI/SLA tracking, service performance analytics, and workforce monitoring in
+                    real-time.</p>
+            </div>
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="wrench"></i></div>
+                <h4>Work Order Management</h4>
+                <p>Request tracking, technician assignment, escalation workflows, and real-time status visibility across
+                    all jobs.</p>
+            </div>
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="package"></i></div>
+                <h4>Asset & Maintenance Systems</h4>
+                <p>Lifecycle management, preventive scheduling, maintenance history tracking, and automated reporting.
+                </p>
+            </div>
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="check-square"></i></div>
+                <h4>Inspection & Audit Systems</h4>
+                <p>Digital inspection forms, audit workflows, compliance reporting, and incident tracking tools.</p>
+            </div>
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="users"></i></div>
+                <h4>Workforce & Field Operations</h4>
+                <p>Staff attendance, mobile reporting, shift management, and deployment tracking for field teams.</p>
+            </div>
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="briefcase"></i></div>
+                <h4>Vendor & Contractor Management</h4>
+                <p>Vendor onboarding, workflow management, performance tracking, and service coordination portals.</p>
+            </div>
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="user"></i></div>
+                <h4>Client & Service Portals</h4>
+                <p>Communication portals, request management, operational reporting access, and full service
+                    transparency.</p>
+            </div>
+            <div class="fm-card">
+                <div class="fm-card-icon"><i data-lucide="shield-alert"></i></div>
+                <h4>Incident & Compliance (HSEQ)</h4>
+                <p>HSEQ reporting systems, incident management, corrective action tracking, and full compliance
+                    workflows.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="case-studies" id="portfolio">
+        <div class="section-label">Portfolio & Case Studies</div>
+        <h2 class="section-title"><em>Proven impact</em> across industries</h2>
+
+        <div class="cases-grid">
+
+            <!-- Featured -->
+            <div class="case-card featured">
+                <div class="case-industry">Trading & Supply Chain · Dubai / East Africa</div>
+                <h3>CRM & Supply Chain Management Platform<br>— Alshsaze Trading Co.</h3>
+                <div class="case-challenge-label">The Challenge</div>
+                <p>The client relied on Excel, WhatsApp, and manual tracking for polymer trading operations across
+                    Dubai, Mozambique, Zambia, Zimbabwe, Tanzania, and Malawi — leading to stock blind spots,
+                    disconnected payment tracking, and fragmented dispatch management.</p>
+                <div class="case-challenge-label">The Solution</div>
+                <p>Built a centralized CRM and Supply Chain platform featuring a 12-stage deal pipeline, multi-vessel
+                    stock allocation engine, GPS driver tracking, automated document filing, payment installment
+                    tracking, and a full analytics dashboard covering P&L, revenue by country and grade.</p>
+                <div class="case-outcome">
+                    <p>✦ Centralized operational management · Eliminated manual tracking · Automated document workflows
+                        · Real-time dispatch visibility · Overdue payment alerts · Customer & Driver portals</p>
+                </div>
+                <div class="case-tech">
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">Node.js</span>
+                    <span class="tech-badge">Supabase</span>
+                    <span class="tech-badge">ImageKit</span>
+                    <span class="tech-badge">Email Automation</span>
+                    <span class="tech-badge">GPS Integration</span>
+                    <span class="tech-badge">Vercel</span>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-industry">Hospitality & Operations · Vadodara, India</div>
+                <h3>Resort & Pool Party Booking Platform — Rest & Relax</h3>
+                <div class="case-challenge-label">The Challenge</div>
+                <p>Manual booking coordination, fragmented customer communication, and no centralized operational
+                    management for a resort and pool party venue.</p>
+                <div class="case-challenge-label">The Solution</div>
+                <p>Developed a complete operational platform with real-time booking management, Razorpay payment
+                    integration, automated WhatsApp and email notifications, admin and caretaker dashboards, and
+                    role-based operational control.</p>
+                <div class="case-outcome">
+                    <p>📈 60% increase in bookings · 70% reduction in manual coordination</p>
+                </div>
+                <div class="case-tech">
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">Node.js</span>
+                    <span class="tech-badge">MongoDB</span>
+                    <span class="tech-badge">Razorpay</span>
+                    <span class="tech-badge">WhatsApp API</span>
+                    <span class="tech-badge">Cloudinary</span>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-industry">Real Estate & Media Operations</div>
+                <h3>Content & Operations CMS — Space Age Group</h3>
+                <div class="case-challenge-label">The Challenge</div>
+                <p>The client needed a centralized system to manage real estate project data, media workflows,
+                    structured content, and internal team coordination across multiple users.</p>
+                <div class="case-challenge-label">The Solution</div>
+                <p>Built a structured operations management system with a full CMS, 11-step project data wizard,
+                    multi-user access control, hero image management, blog system, team management, and operational
+                    coordination tools — deployed on Vercel.</p>
+                <div class="case-outcome">
+                    <p>🏗️ Improved workflow structure · Centralized content management · Multi-role admin access</p>
+                </div>
+                <div class="case-tech">
+                    <span class="tech-badge">Next.js</span>
+                    <span class="tech-badge">Node.js</span>
+                    <span class="tech-badge">MongoDB</span>
+                    <span class="tech-badge">ImageKit</span>
+                    <span class="tech-badge">Vercel</span>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-industry">Education & Multi-Institution Management</div>
+                <h3>Multi-Role Education Portal — Madni Education</h3>
+                <div class="case-challenge-label">The Challenge</div>
+                <p>Managing multiple schools under a single trust with separate admin hierarchies, student records,
+                    alumni networks, and cross-institution reporting.</p>
+                <div class="case-challenge-label">The Solution</div>
+                <p>Built a full-stack education platform with three role levels (Super Admin, Officer, Alumni),
+                    student-to-alumni transition workflows, career and mentorship hubs, sponsorship portals, and
+                    event/gallery management across all institutions.</p>
+                <div class="case-outcome">
+                    <p>🎓 Centralized multi-school management · Alumni engagement system · Full audit-ready workflows
+                    </p>
+                </div>
+                <div class="case-tech">
+                    <span class="tech-badge">Next.js</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">Drizzle ORM</span>
+                    <span class="tech-badge">ImageKit</span>
+                    <span class="tech-badge">JWT Auth</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-label">Success Stories</div>
+        <h2 class="section-title">What our <em>clients</em> say</h2>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <blockquote class="testimonial-quote">
+                    Zynteq transformed our entire trading operations. Transitioning from scattered Excel sheets and
+                    WhatsApp messages to their custom CRM and supply chain platform gave us complete visibility of stock
+                    allocations and payment milestones. It has eliminated manual errors and significantly improved our
+                    cash flow tracking.
+                </blockquote>
+                <div class="testimonial-client">
+                    <div class="client-avatar">AM</div>
+                    <div class="client-info">
+                        <h4>Sohel Memon</h4>
+                        <p>Director of Operations · Alshsaze Trading Co.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <blockquote class="testimonial-quote">
+                    The booking and operational platform developed by Zynteq solved our biggest headaches: manual
+                    room/pool coordination and double bookings. The automated notifications and Razorpay integration
+                    reduced coordination effort by 70% and gave us a noticeable bump in customer satisfaction and
+                    bookings.
+                </blockquote>
+                <div class="testimonial-client">
+                    <div class="client-avatar">VP</div>
+                    <div class="client-info">
+                        <h4>Taher Zabuawala</h4>
+                        <p>Owner · Rest & Relax Resort</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <blockquote class="testimonial-quote">
+                    Managing content workflows across multiple departments used to be chaotic. Zynteq delivered a
+                    tailored CMS that is fast, intuitive, and perfectly matches our multi-step project approval
+                    pipeline. Their team has been responsive and professional throughout the engagement.
+                </blockquote>
+                <div class="testimonial-client">
+                    <div class="client-avatar">NS</div>
+                    <div class="client-info">
+                        <h4>Taher Zabuawala</h4>
+                        <p>Owner · Space Age Group</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <blockquote class="testimonial-quote">
+                    Implementing Zynteq's multi-role portal made cross-institution reporting seamless. Connecting
+                    schools, alumni, and administrators in one platform has greatly increased alumni engagement and
+                    simplified administrative oversight. Highly recommend Zynteq for complex custom software.
+                </blockquote>
+                <div class="testimonial-client">
+                    <div class="client-avatar">IK</div>
+                    <div class="client-info">
+                        <h4>Sayied Shokat Ali Bapu</h4>
+                        <p>Trustee · Madni Education Trust</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="industries" id="industries">
+        <div class="section-label">Industries We Serve</div>
+        <h2 class="section-title">Operational software <em>tailored</em> to your sector</h2>
+
+        <div class="industries-list">
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="building-2"></i></div>
+                <div class="ind-name">Facilities Management</div>
+                <div class="ind-desc">Operational systems, workforce coordination, KPI tracking, audits, inspections,
+                    HSEQ, and service platforms</div>
+            </div>
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="home"></i></div>
+                <div class="ind-name">Real Estate</div>
+                <div class="ind-desc">Property management systems, tenant portals, dashboards, maintenance workflows,
+                    and reporting</div>
+            </div>
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="palmtree"></i></div>
+                <div class="ind-name">Hospitality</div>
+                <div class="ind-desc">Booking systems, operations dashboards, customer management, and workflow
+                    automation</div>
+            </div>
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="activity"></i></div>
+                <div class="ind-name">Healthcare</div>
+                <div class="ind-desc">Operational management, reporting workflows, staff coordination, compliance, and
+                    process automation</div>
+            </div>
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="graduation-cap"></i></div>
+                <div class="ind-name">Education</div>
+                <div class="ind-desc">Multi-role platforms, centralized management, communication portals, and workflow
+                    management</div>
+            </div>
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="truck"></i></div>
+                <div class="ind-name">Logistics & Supply Chain</div>
+                <div class="ind-desc">Tracking systems, dispatch management, workflow automation, and operational
+                    dashboards</div>
+            </div>
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="factory"></i></div>
+                <div class="ind-name">Manufacturing</div>
+                <div class="ind-desc">Operations tracking, process management, reporting, workforce coordination, and
+                    analytics</div>
+            </div>
+            <div class="industry-item">
+                <div class="ind-icon"><i data-lucide="terminal"></i></div>
+                <div class="ind-name">SaaS & Technology</div>
+                <div class="ind-desc">Custom platforms, AI applications, dashboards, workflow systems, and scalable
+                    cloud solutions</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="tech-stack" id="tech">
+        <div class="section-label">Technology Ecosystem</div>
+        <h2 class="section-title">Enterprise-grade, <em>future-ready</em> architecture</h2>
+
+        <div class="stack-grid">
+            <div class="stack-group">
+                <div class="stack-group-header">Frontend Technologies</div>
+                <div class="stack-items">
+                    <span class="stack-item">React.js</span>
+                    <span class="stack-item">Next.js</span>
+                    <span class="stack-item">TypeScript</span>
+                    <span class="stack-item">Tailwind CSS</span>
+                    <span class="stack-item">Chakra UI</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <div class="stack-group-header">Backend Technologies</div>
+                <div class="stack-items">
+                    <span class="stack-item">Node.js</span>
+                    <span class="stack-item">FastAPI</span>
+                    <span class="stack-item">Express.js</span>
+                    <span class="stack-item">GraphQL</span>
+                    <span class="stack-item">REST APIs</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <div class="stack-group-header">AI & Automation</div>
+                <div class="stack-items">
+                    <span class="stack-item">OpenAI</span>
+                    <span class="stack-item">Anthropic Claude</span>
+                    <span class="stack-item">LangChain</span>
+                    <span class="stack-item">LangGraph</span>
+                    <span class="stack-item">Groq</span>
+                    <span class="stack-item">RAG Pipelines</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <div class="stack-group-header">Databases</div>
+                <div class="stack-items">
+                    <span class="stack-item">PostgreSQL</span>
+                    <span class="stack-item">MongoDB</span>
+                    <span class="stack-item">MySQL</span>
+                    <span class="stack-item">Supabase</span>
+                    <span class="stack-item">Redis</span>
+                    <span class="stack-item">MS SQL Server</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <div class="stack-group-header">Cloud & DevOps</div>
+                <div class="stack-items">
+                    <span class="stack-item">AWS</span>
+                    <span class="stack-item">Vercel</span>
+                    <span class="stack-item">Docker</span>
+                    <span class="stack-item">CI/CD</span>
+                    <span class="stack-item">Cloudflare</span>
+                    <span class="stack-item">ImageKit</span>
+                </div>
+            </div>
+            <div class="stack-group">
+                <div class="stack-group-header">Integrations</div>
+                <div class="stack-items">
+                    <span class="stack-item">Razorpay</span>
+                    <span class="stack-item">Stripe</span>
+                    <span class="stack-item">WhatsApp API</span>
+                    <span class="stack-item">Twilio</span>
+                    <span class="stack-item">Email Automation</span>
+                    <span class="stack-item">Zoom SDK</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us" id="why">
+        <div class="section-label">Why Choose Zynteq</div>
+        <h2 class="section-title">Eight reasons to <em>partner</em> with us</h2>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-card-num">01</div>
+                <h4>Business-First Approach</h4>
+                <p>Focused on solving real operational challenges — not just writing code. We understand workflows
+                    before we write a single line.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">02</div>
+                <h4>Custom-Built Solutions</h4>
+                <p>Every system is designed around your specific workflows and goals. No off-the-shelf software. No
+                    templates.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">03</div>
+                <h4>Scalable Architecture</h4>
+                <p>Built to support long-term growth. Our cloud-native infrastructure scales with your operations
+                    without re-engineering.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">04</div>
+                <h4>AI-Ready Systems</h4>
+                <p>Every system we build is designed to integrate AI capabilities — preparing your business for
+                    intelligent automation.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">05</div>
+                <h4>Fast & Agile Execution</h4>
+                <p>Efficient delivery timelines with structured milestones — without compromising on engineering quality
+                    or standards.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">06</div>
+                <h4>Operational Understanding</h4>
+                <p>Deep knowledge of FM, logistics, healthcare, and enterprise workflows — built from real-world project
+                    experience.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">07</div>
+                <h4>Long-Term Partnership</h4>
+                <p>We build sustainable technology partnerships — not just one-time deliveries. Your growth is our
+                    ongoing commitment.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-card-num">08</div>
+                <h4>Full Source Code Ownership</h4>
+                <p>You receive complete ownership of all source code upon project completion. No lock-in. No
+                    dependencies on us.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="founder" id="founder">
+        <div class="founder-inner">
+            <div class="founder-divider"></div>
+            <blockquote class="founder-quote">
+                At Zynteq Technologies, our vision is simple — to help businesses operate smarter through technology.
+                Modern organizations face increasing operational complexity, fragmented systems, manual reporting
+                challenges, and growing demands for visibility and efficiency. We believe technology should simplify
+                these challenges and create measurable operational value. Our focus is not only on building software,
+                but on building systems that improve workflows, automate repetitive processes, enhance operational
+                visibility, and support long-term business growth.
+            </blockquote>
+            <div class="founder-attribution">
+                <div class="founder-img-wrapper">
+                    <img src="images/founder-image.png" alt="Zahid Qureshi" class="founder-img">
+                </div>
+                <div class="founder-name">Zahid Qureshi</div>
+                <div class="founder-role">Founder & Full Stack Developer — Zynteq Technologies</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Ready to <em>build</em> something?</h2>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p>Whether you are looking to digitize operations, automate workflows, improve reporting visibility, or
+                    build scalable business software — we are ready to discuss your requirements.</p>
+
+                <div class="contact-items">
+                    <a href="mailto:zynteqtechnologies@gmail.com" class="contact-item">
+                        <div class="contact-item-icon"><i data-lucide="mail"></i></div>
+                        <div>
+                            <div class="contact-item-label">Email</div>
+                            <div class="contact-item-value">zynteqtechnologies@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="tel:+919725860193" class="contact-item">
+                        <div class="contact-item-icon"><i data-lucide="phone"></i></div>
+                        <div>
+                            <div class="contact-item-label">Phone / WhatsApp</div>
+                            <div class="contact-item-value">+91 97258 60193</div>
+                        </div>
+                    </a>
+                    <a href="https://www.zynteqtechnologies.com" target="_blank" class="contact-item">
+                        <div class="contact-item-icon"><i data-lucide="globe"></i></div>
+                        <div>
+                            <div class="contact-item-label">Website</div>
+                            <div class="contact-item-value">www.zynteqtechnologies.com</div>
+                        </div>
+                    </a>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i data-lucide="map-pin"></i></div>
+                        <div>
+                            <div class="contact-item-label">Location</div>
+                            <div class="contact-item-value">Vadodara, Gujarat, India · Serving Globally</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-services">
+                <h3>We offer consultation in:</h3>
+                <ul class="consult-list">
+                    <li>Facilities Management Systems</li>
+                    <li>Operational Dashboards & KPI Tracking</li>
+                    <li>Workflow Automation & CRM</li>
+                    <li>AI-Powered Business Solutions</li>
+                    <li>Enterprise Web Platforms</li>
+                    <li>Reporting & Analytics Systems</li>
+                    <li>Mobile Field Applications</li>
+                    <li>Custom Enterprise Software</li>
+                </ul>
+                <a href="mailto:zynteqtechnologies@gmail.com" class="contact-cta">Request a Consultation →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#" class="footer-logo">
+            <img src="images/logo.svg" alt="Zynteq Logo">
+        </a>
+        <div class="footer-copy">© 2025 Zynteq Technologies · All Rights Reserved</div>
+        <div class="footer-links">
+            <a href="https://www.zynteqtechnologies.com" target="_blank">Website</a>
+            <a href="https://www.zynteqtechnologies.com/Portfolio" target="_blank">Portfolio</a>
+            <a href="https://www.zynteqtechnologies.com/services/ai-ml-solutions" target="_blank">AI Solutions</a>
+            <a href="mailto:zynteqtechnologies@gmail.com">Contact</a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Dynamic header resize and shadow on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                nav.style.padding = '10px 60px';
+                nav.style.boxShadow = '0 10px 30px rgba(15, 23, 42, 0.04)';
+                nav.style.background = 'rgba(255, 255, 255, 0.92)';
+            } else {
+                nav.style.padding = '18px 60px';
+                nav.style.boxShadow = 'none';
+                nav.style.background = 'rgba(255, 255, 255, 0.85)';
+            }
+        });
+
+        // Active navigation link indicator on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 180)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Stats count-up ticker animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numEl = entry.target;
+                    const targetText = numEl.getAttribute('data-target-val');
+                    const numVal = parseInt(targetText);
+                    const suffix = numEl.getAttribute('data-suffix-val');
+                    
+                    const duration = 1800; // 1.8 seconds
+                    const startTime = performance.now();
+                    
+                    function updateTicker(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        
+                        // Ease out cubic
+                        const easeProgress = 1 - Math.pow(1 - progress, 3);
+                        const currentValue = Math.floor(easeProgress * numVal);
+                        
+                        numEl.textContent = currentValue + suffix;
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(updateTicker);
+                        } else {
+                            numEl.textContent = targetText + suffix;
+                        }
+                    }
+                    requestAnimationFrame(updateTicker);
+                    statsObserver.unobserve(numEl);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        // Initialize statistics indicators for counting
+        document.querySelectorAll('.stat-num').forEach(el => {
+            const rawText = el.textContent.trim();
+            const match = rawText.match(/^([0-9]+)(.*)$/);
+            if (match) {
+                const val = parseInt(match[1]);
+                const suff = match[2];
+                el.setAttribute('data-target-val', val);
+                el.setAttribute('data-suffix-val', suff);
+                el.textContent = '0' + suff;
+                statsObserver.observe(el);
+            }
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .case-card, .fm-card, .industry-item, .why-card, .stack-group, .pillar, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+
+</html>
